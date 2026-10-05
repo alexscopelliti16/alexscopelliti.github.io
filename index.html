@@ -3,8 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alex Scopelliti — PhD Researcher</title>
+<title>Alex Scopelliti · PhD Researcher</title>
+<meta name="description" content="Alex Scopelliti, PhD researcher in Energetics at Politecnico di Torino. 3D CFD, 0D/1D modelling and combustion modelling for hydrogen internal combustion engines.">
+<meta property="og:title" content="Alex Scopelliti · PhD Researcher">
+<meta property="og:description" content="3D CFD and combustion modelling of hydrogen internal combustion engines for zero-emission mobility.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23c0392b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -16,10 +22,39 @@
     --muted: #6b6b66;
     --accent: #c0392b;
     --accent-light: #fdf0ee;
+    --accent-border: #e8a89e;
     --border: #e2e0d8;
+    --nav-bg: rgba(247, 245, 240, 0.88);
     --serif: 'DM Serif Display', Georgia, serif;
     --sans: 'DM Sans', system-ui, sans-serif;
   }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614;
+      --surface: #1f1f1c;
+      --ink: #ecebe6;
+      --muted: #a3a29b;
+      --accent: #e0584a;
+      --accent-light: #2c1c1a;
+      --accent-border: #6e3029;
+      --border: #33322e;
+      --nav-bg: rgba(22, 22, 20, 0.88);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161614;
+    --surface: #1f1f1c;
+    --ink: #ecebe6;
+    --muted: #a3a29b;
+    --accent: #e0584a;
+    --accent-light: #2c1c1a;
+    --accent-border: #6e3029;
+    --border: #33322e;
+    --nav-bg: rgba(22, 22, 20, 0.88);
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
   body {
     background: var(--bg);
@@ -28,7 +63,79 @@
     font-weight: 300;
     line-height: 1.7;
     min-height: 100vh;
+    transition: background 0.25s, color 0.25s;
   }
+
+  a { color: inherit; }
+
+  /* ── nav ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--nav-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0.7rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    text-decoration: none;
+    color: var(--ink);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .nav-name em { color: var(--accent); }
+  .nav-name.show { opacity: 1; }
+
+  .nav-links {
+    display: flex;
+    gap: 1.1rem;
+    margin-left: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    padding: 2px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); border-color: var(--accent); }
+
+  .theme-btn {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 30px; height: 30px;
+    border-radius: 2px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .theme-btn svg { width: 14px; height: 14px; }
 
   /* ── layout ── */
   .page { max-width: 780px; margin: 0 auto; padding: 3rem 2rem 6rem; }
@@ -47,16 +154,14 @@
 
   .name {
     font-family: var(--serif);
+    font-weight: 400;
     font-size: clamp(2.2rem, 5vw, 3.2rem);
     line-height: 1.1;
     letter-spacing: -0.5px;
     color: var(--ink);
   }
 
-  .name em {
-    font-style: italic;
-    color: var(--accent);
-  }
+  .name em { font-style: italic; color: var(--accent); }
 
   .title {
     margin-top: 0.5rem;
@@ -92,6 +197,8 @@
   }
 
   .badge:hover { border-color: var(--accent); color: var(--accent); }
+  .badge.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .badge.primary:hover { opacity: 0.88; color: #fff; }
 
   .badge svg { width: 13px; height: 13px; flex-shrink: 0; }
 
@@ -106,16 +213,20 @@
   .contact-col a { color: var(--muted); text-decoration: none; }
   .contact-col a:hover { color: var(--accent); }
 
-  /* ── sections ── */
-  section {
-    margin-bottom: 3rem;
-    animation: fadeUp 0.6s ease both;
+  /* ── research figures ── */
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    line-height: 1.1;
+    color: var(--accent);
+    margin-bottom: 8px;
   }
 
-  section:nth-child(2) { animation-delay: 0.1s; }
-  section:nth-child(3) { animation-delay: 0.2s; }
-  section:nth-child(4) { animation-delay: 0.3s; }
-  section:nth-child(5) { animation-delay: 0.4s; }
+  /* ── sections ── */
+  section { margin-bottom: 3rem; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
 
   .section-label {
     font-size: 0.7rem;
@@ -144,8 +255,24 @@
     font-weight: 300;
     max-width: 640px;
   }
+  .about-text + .about-text { margin-top: 1rem; }
 
   /* ── publications ── */
+  .pub-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .pub-filter {
+    font-family: var(--sans);
+    font-size: 0.76rem;
+    padding: 4px 12px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pub-filter:hover { border-color: var(--accent); color: var(--accent); }
+  .pub-filter.active { background: var(--accent-light); border-color: var(--accent-border); color: var(--accent); font-weight: 500; }
+
   .pub {
     display: grid;
     grid-template-columns: 3rem 1fr;
@@ -155,7 +282,8 @@
     align-items: start;
   }
 
-  .pub:first-child { border-top: 1px solid var(--border); }
+  .pub-list .pub:first-child { border-top: 1px solid var(--border); }
+  .pub[hidden] { display: none; }
 
   .pub-year {
     font-family: var(--serif);
@@ -179,6 +307,22 @@
     margin-bottom: 8px;
   }
 
+  .pub-type {
+    display: inline-block;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1px 7px;
+    margin-right: 6px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+    vertical-align: 1px;
+  }
+
+  .pub-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
   .pub-link {
     display: inline-flex;
     align-items: center;
@@ -188,6 +332,10 @@
     text-decoration: none;
     font-weight: 500;
     letter-spacing: 0.02em;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--sans);
   }
 
   .pub-link:hover { text-decoration: underline; }
@@ -197,7 +345,8 @@
   /* ── research areas ── */
   .research-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);    gap: 1px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
     background: var(--border);
     border: 1px solid var(--border);
   }
@@ -209,6 +358,7 @@
 
   .research-item h3 {
     font-family: var(--serif);
+    font-weight: 400;
     font-size: 1rem;
     font-style: italic;
     color: var(--ink);
@@ -221,7 +371,72 @@
     line-height: 1.6;
   }
 
-  /* ── software ── */
+  /* ── timeline (experience / education) ── */
+  .timeline { position: relative; }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0 1.4rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline .entry:first-child { border-top: 1px solid var(--border); }
+
+  .entry-date {
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding-top: 3px;
+    letter-spacing: 0.02em;
+  }
+  .entry-date .now {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid var(--accent-border);
+    padding: 0 6px;
+    border-radius: 2px;
+  }
+
+  .entry-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .entry-org {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+
+  .entry-body { font-size: 0.9rem; color: var(--ink); }
+  .entry-body ul { list-style: none; margin-top: 4px; }
+  .entry-body li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin-bottom: 4px;
+    line-height: 1.6;
+  }
+  .entry-body li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.68em;
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .entry-body em { color: var(--muted); }
+
+  /* ── software / tags ── */
   .software-row {
     display: flex;
     flex-wrap: wrap;
@@ -238,12 +453,44 @@
     font-weight: 400;
   }
 
-  .sw-tag.highlight {
-    background: var(--accent-light);
-    border-color: #e8a89e;
-    color: var(--accent);
+
+  .sub-label {
+    font-size: 0.78rem;
     font-weight: 500;
+    color: var(--ink);
+    margin: 1.4rem 0 0.6rem;
   }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .lang { background: var(--surface); padding: 0.8rem 1rem; }
+  .lang-name { font-family: var(--serif); font-size: 1rem; }
+  .lang-level { font-size: 0.76rem; color: var(--muted); }
+
+  /* ── contact ── */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.6rem 1.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .contact-box h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+  .contact-box h3 em { color: var(--accent); }
+  .contact-box p { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
 
   /* ── footer ── */
   footer {
@@ -257,6 +504,23 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    bottom: 1.5rem; left: 50%;
+    transform: translate(-50%, 20px);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   /* ── animation ── */
   @keyframes fadeUp {
@@ -264,16 +528,54 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+
   /* ── responsive ── */
-  @media (max-width: 560px) {
-    header { grid-template-columns: 1fr; }
+  @media (max-width: 640px) {
+    header { grid-template-columns: 1fr; gap: 1rem; }
     .contact-col { text-align: left; }
-    .page { padding: 2rem 1.2rem 4rem; }
+    .page { padding: 2rem 1rem 4rem; }
+    .nav-inner { padding: 0.6rem 1rem; }
+    .nav-name { display: none; }
+    .nav-links { margin-left: 0; }
+    .research-grid { grid-template-columns: 1fr; }
+    .entry { grid-template-columns: 1fr; }
+    .entry-date { margin-bottom: 4px; }
+    .lang-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    nav, .theme-btn, .pub-filters, .toast { display: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    body { background: #fff; }
   }
 </style>
 </head>
 <body>
-<div class="page">
+
+<nav aria-label="Main">
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Alex <em>Scopelliti</em></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="page" id="top">
 
   <header>
     <div>
@@ -283,11 +585,11 @@
         Politecnico di Torino
       </p>
       <div class="badge-row">
-        <a class="badge" href="https://www.linkedin.com/in/alexscopelliti" target="_blank">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <a class="badge" href="https://www.linkedin.com/in/alexscopelliti" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.850 3.370-1.850 3.601 0 4.267 2.370 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           LinkedIn
         </a>
-        <a class="badge" href="https://www.researchgate.net/profile/Alex-Scopelliti-2" target="_blank">
+        <a class="badge" href="https://www.researchgate.net/profile/Alex-Scopelliti-2" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a12.88 12.88 0 0 0-.35 2.94v2.927h-1.348v3.558h1.348v9.33h3.97v-9.33h2.68l.411-3.558h-3.091v-2.71c0-.463.084-.803.254-1.022.17-.22.499-.33.987-.33h1.85V.19C22.046.063 20.972 0 19.586 0zM4.217 4.643a3.38 3.38 0 0 0-2.426 1.013A3.387 3.387 0 0 0 .778 8.082a3.39 3.39 0 0 0 1.013 2.426 3.392 3.392 0 0 0 2.426 1.013 3.392 3.392 0 0 0 2.425-1.013 3.393 3.393 0 0 0 1.014-2.426 3.39 3.39 0 0 0-1.014-2.426 3.385 3.385 0 0 0-2.425-1.013zm-.006 1.867c.41 0 .79.161 1.077.449.288.288.449.668.449 1.077s-.161.79-.449 1.078a1.525 1.525 0 0 1-1.077.448c-.41 0-.79-.16-1.078-.448a1.524 1.524 0 0 1-.449-1.078c0-.41.161-.789.449-1.077a1.524 1.524 0 0 1 1.078-.449zm-.48 5.59H1.4v9.9h4.662v-9.9H3.73z"/></svg>
           ResearchGate
         </a>
@@ -305,110 +607,344 @@
     </div>
   </header>
 
-  <section>
+  <section id="about" class="reveal">
     <p class="section-label">About</p>
     <p class="about-text">
-      PhD researcher in Energetics at Politecnico di Torino, working on hydrogen-based
-      internal combustion engines for zero-emission mobility. My research combines 3D CFD
-      analysis of in-cylinder processes with 0D/1D modelling and design of experiments to
-      develop and validate innovative, fuel-flexible combustion models. I also collaborate with
-      industrial and academic partners and serve as a teaching assistant in the Thermal Machines course.
+      PhD researcher in Energetics at Politecnico di Torino, specialising in 3D CFD analysis of
+      in-cylinder processes, combined with 0D/1D modelling and Design of Experiments, to develop
+      and validate innovative, fuel-flexible combustion models. My research focuses on
+      hydrogen-fuelled internal combustion engines for zero-emission mobility.
+    </p>
+    <p class="about-text">
+      This experience has strengthened my analytical and problem-solving skills, as well as my
+      ability to tackle complex technical challenges both independently and as part of a team,
+      learn new tools and methodologies quickly, and collaborate effectively with academic and
+      industrial partners. Driven by a lifelong passion for engines and motorsport, I combine
+      technical rigour and curiosity with a genuine enthusiasm for understanding how combustion
+      works and finding practical solutions to challenging problems.
     </p>
   </section>
 
-  <section>
+  <section id="research" class="reveal">
     <p class="section-label">Research interests</p>
     <div class="research-grid">
       <div class="research-item">
-        <h3>Hydrogen ICEs</h3>
-        <p>Combustion modelling and optimization of H₂ internal combustion engines for zero-emission transport</p>
-      </div>
-      <div class="research-item">
-        <h3>3D CFD</h3>
+        <div class="stat-num">3D</div>
+        <h3>CFD</h3>
         <p>In-cylinder flow, mixture formation and combustion simulation using CONVERGE</p>
       </div>
       <div class="research-item">
-        <h3>0D/1D modelling</h3>
+        <div class="stat-num">ICEs</div>
+        <h3>Hydrogen combustion</h3>
+        <p>Combustion modelling and optimization of H₂ internal combustion engines for zero-emission transport</p>
+      </div>
+      <div class="research-item">
+        <div class="stat-num">0D/1D</div>
+        <h3>Engine modelling</h3>
         <p>Engine cycle simulation and design of experiments with GT-Power and Gasdyn</p>
       </div>
       <div class="research-item">
+        <div class="stat-num">CNG · H₂</div>
         <h3>Alternative fuels</h3>
         <p>Fuel-flexible approaches for CNG, hydrogen and future low-carbon powertrains</p>
       </div>
     </div>
   </section>
 
-  <section>
-    <p class="section-label">Publications</p>
+  <section id="experience" class="reveal">
+    <p class="section-label">Experience</p>
+    <div class="timeline">
 
-    <div class="pub">
-      <span class="pub-year">2026</span>
-      <div>
-        <p class="pub-title">Comparison of Detailed Chemistry and Flamelet-Based Models for Hydrogen Combustion in a Heavy-Duty PFI Engine</p>
-        <p class="pub-meta">CO2 Reduction for Transportation Systems Conference, Turin, Italy, 2026</p>
-        <a class="pub-link" href="https://doi.org/10.4271/2026-37-0014" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          DOI: 10.4271/2026-37-0014
-        </a>
+      <div class="entry">
+        <div class="entry-date">Nov 2023 – present<br><span class="now">Current</span></div>
+        <div>
+          <h3 class="entry-title">PhD Researcher</h3>
+          <p class="entry-org">Politecnico di Torino, Italy</p>
+          <div class="entry-body">
+            <ul>
+              <li>Developed and validated 3D CFD methodologies for hydrogen-fuelled internal combustion engines, covering port-fuel and direct injection strategies across multiple operating conditions.</li>
+              <li>In-cylinder CFD simulations in CONVERGE with RANS turbulence modelling, applying SAGE and ECFM combustion models to study injection strategy, mixture formation, turbulence and cycle-to-cycle variability.</li>
+              <li>0D/1D engine modelling and Design of Experiments supporting predictive, fuel-flexible combustion methodologies for conventional engines and a free-piston linear generator within the FLEXGEN project.</li>
+              <li>Simulation campaigns on high-performance computing, including mesh and model sensitivity analyses and systematic validation against experimental engine data.</li>
+              <li>Supervision of thesis students and applied lectures as teaching assistant in the Thermal Machines course.</li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <div class="pub">
-      <span class="pub-year">2026</span>
-      <div>
-        <p class="pub-title">Optimization of Performance and Efficiency of a Fuel-Flexible Free-Piston Linear Generator (FPLG) Engine for Range Extender Application</p>
-        <p class="pub-meta">Energies, 2026</p>
-        <a class="pub-link" href="https://doi.org/10.3390/en19092064" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          DOI: 10.3390/en19092064
-        </a>
+      <div class="entry">
+        <div class="entry-date">May 2025 – Nov 2025</div>
+        <div>
+          <h3 class="entry-title">Visiting Researcher</h3>
+          <p class="entry-org">FPT Motorenforschung AG, Switzerland</p>
+          <div class="entry-body">
+            <ul>
+              <li>3D CFD analyst on a hydrogen PFI heavy-duty engine, focusing on simulation methodology validation and predictive combustion models.</li>
+              <li>Worked within an international industrial research team, gaining experience with different engineering workflows and approaches to problem-solving and results presentation.</li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <div class="pub">
-      <span class="pub-year">2024</span>
-      <div>
-        <p class="pub-title">High-Performance Hydrogen-Fueled Internal Combustion Engines: Feasibility Study and Optimization via 1D-CFD Modeling</p>
-        <p class="pub-meta">Energies, 2024</p>
-        <a class="pub-link" href="https://doi.org/10.3390/en17071593" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          DOI: 10.3390/en17071593
-        </a>
+      <div class="entry">
+        <div class="entry-date">Aug 2022 – Apr 2023</div>
+        <div>
+          <h3 class="entry-title">Powertrain Engineer</h3>
+          <p class="entry-org">MCA Groupe, Italy · in collaboration with FPT Industrial</p>
+          <div class="entry-body">
+            <ul>
+              <li>Internship within the Technical Documentation Team, building knowledge of engine systems and industrial engineering processes.</li>
+              <li>Prepared technical documentation on engine performance, specifications and emissions together with engineers and senior company representatives.</li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <div class="pub">
-      <span class="pub-year">2024</span>
-      <div>
-        <p class="pub-title">Feasibility and Performance Analysis of Cylinder Deactivation for a Heavy-Duty Compressed Natural Gas Engine</p>
-        <p class="pub-meta">Energies, 2024</p>
-        <a class="pub-link" href="https://doi.org/10.3390/en17030627" target="_blank">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          DOI: 10.3390/en17030627
-        </a>
-      </div>
     </div>
   </section>
 
-  <section>
-    <p class="section-label">Software & tools</p>
+  <section id="publications" class="reveal">
+    <p class="section-label">Publications</p>
+
+    <div class="pub-filters" role="group" aria-label="Filter publications">
+      <button class="pub-filter active" data-filter="all">All</button>
+      <button class="pub-filter" data-filter="journal">Journal</button>
+      <button class="pub-filter" data-filter="conference">Conference</button>
+    </div>
+
+    <div class="pub-list">
+
+      <div class="pub" data-type="conference">
+        <span class="pub-year">2026</span>
+        <div>
+          <p class="pub-title">Comparison of Detailed Chemistry and Flamelet-Based Models for Hydrogen Combustion in a Heavy-Duty PFI Engine</p>
+          <p class="pub-meta"><span class="pub-type">Conference</span>CO2 Reduction for Transportation Systems Conference, Turin, Italy, 2026</p>
+          <div class="pub-actions">
+            <a class="pub-link" href="https://doi.org/10.4271/2026-37-0014" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              DOI: 10.4271/2026-37-0014
+            </a>
+            <button class="pub-link copy-doi" data-doi="10.4271/2026-37-0014">Copy DOI</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub" data-type="journal">
+        <span class="pub-year">2026</span>
+        <div>
+          <p class="pub-title">Optimization of Performance and Efficiency of a Fuel-Flexible Free-Piston Linear Generator (FPLG) Engine for Range Extender Application</p>
+          <p class="pub-meta"><span class="pub-type">Journal</span>Energies, 2026</p>
+          <div class="pub-actions">
+            <a class="pub-link" href="https://doi.org/10.3390/en19092064" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              DOI: 10.3390/en19092064
+            </a>
+            <button class="pub-link copy-doi" data-doi="10.3390/en19092064">Copy DOI</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub" data-type="journal">
+        <span class="pub-year">2024</span>
+        <div>
+          <p class="pub-title">High-Performance Hydrogen-Fueled Internal Combustion Engines: Feasibility Study and Optimization via 1D-CFD Modeling</p>
+          <p class="pub-meta"><span class="pub-type">Journal</span>Energies, 2024</p>
+          <div class="pub-actions">
+            <a class="pub-link" href="https://doi.org/10.3390/en17071593" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              DOI: 10.3390/en17071593
+            </a>
+            <button class="pub-link copy-doi" data-doi="10.3390/en17071593">Copy DOI</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub" data-type="journal">
+        <span class="pub-year">2024</span>
+        <div>
+          <p class="pub-title">Feasibility and Performance Analysis of Cylinder Deactivation for a Heavy-Duty Compressed Natural Gas Engine</p>
+          <p class="pub-meta"><span class="pub-type">Journal</span>Energies, 2024</p>
+          <div class="pub-actions">
+            <a class="pub-link" href="https://doi.org/10.3390/en17030627" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              DOI: 10.3390/en17030627
+            </a>
+            <button class="pub-link copy-doi" data-doi="10.3390/en17030627">Copy DOI</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <p class="section-label">Education</p>
+    <div class="timeline">
+
+      <div class="entry">
+        <div class="entry-date">Nov 2023 – present<br><span class="now">Current</span></div>
+        <div>
+          <h3 class="entry-title">PhD in Energetics</h3>
+          <p class="entry-org">Politecnico di Torino, Italy</p>
+          <div class="entry-body">Project: Hydrogen-based power units for zero-emission mobility solutions.</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">Apr 2020 – Jul 2023</div>
+        <div>
+          <h3 class="entry-title">MSc in Automotive Engineering</h3>
+          <p class="entry-org">Politecnico di Torino, Italy</p>
+          <div class="entry-body">
+            Specialisation: Propulsion systems development.<br>
+            Thesis: <em>Feasibility and performance analysis of cylinder deactivation for a heavy-duty CNG engine</em> (in collaboration with CNR STEMS).
+          </div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-date">Oct 2016 – Mar 2020</div>
+        <div>
+          <h3 class="entry-title">BSc in Automotive Engineering</h3>
+          <p class="entry-org">Politecnico di Torino, Italy</p>
+          <div class="entry-body">Thesis: <em>Topographical form measurement by non-conventional methods</em>.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <p class="section-label">Software &amp; tools</p>
     <div class="software-row">
-      <span class="sw-tag highlight">CONVERGE</span>
-      <span class="sw-tag highlight">MATLAB</span>
-      <span class="sw-tag highlight">Python</span>
+      <span class="sw-tag">CONVERGE</span>
+      <span class="sw-tag">MATLAB</span>
+      <span class="sw-tag">Python</span>
       <span class="sw-tag">GT-Power</span>
       <span class="sw-tag">Gasdyn</span>
       <span class="sw-tag">SolidWorks</span>
       <span class="sw-tag">NX (Siemens)</span>
       <span class="sw-tag">Simulink</span>
+      <span class="sw-tag">Microsoft Office</span>
+    </div>
+
+    <p class="sub-label">Languages</p>
+    <div class="lang-grid">
+      <div class="lang"><div class="lang-name">Italian</div><div class="lang-level">Native</div></div>
+      <div class="lang"><div class="lang-name">English</div><div class="lang-level">Fluent</div></div>
+      <div class="lang"><div class="lang-name">Polish</div><div class="lang-level">Basic</div></div>
+    </div>
+
+    <p class="sub-label">Certifications</p>
+    <div class="software-row">
+      <span class="sw-tag">Engineering Professional Qualification, Section A (Industrial Sector)</span>
+      <span class="sw-tag">RSPP</span>
+      <span class="sw-tag">Workplace safety trainer qualification</span>
+    </div>
+
+    <p class="sub-label">Beyond research</p>
+    <div class="software-row">
+      <span class="sw-tag">Photography</span>
+      <span class="sw-tag">Car detailing</span>
+      <span class="sw-tag">Board games</span>
+      <span class="sw-tag">Football &amp; Padel</span>
+      <span class="sw-tag">Motorsport</span>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <p class="section-label">Contact</p>
+    <div class="contact-box">
+      <div>
+        <h3>Interested in <em>hydrogen engines</em> or CFD collaboration?</h3>
+        <p>Happy to hear from academic and industrial partners.</p>
+      </div>
+      <a class="badge primary" href="mailto:alex.scopelliti@polito.it">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        alex.scopelliti@polito.it
+      </a>
     </div>
   </section>
 
   <footer>
     <span>Alex Scopelliti · Politecnico di Torino</span>
-    <span>alex.scopelliti@polito.it</span>
+    <span><a href="mailto:alex.scopelliti@polito.it">alex.scopelliti@polito.it</a> · <span id="year">2026</span></span>
   </footer>
 
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">DOI copied</div>
+
+<script>
+  // Theme toggle (no storage dependency; remembers choice when allowed)
+  (function () {
+    var root = document.documentElement;
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved) root.setAttribute('data-theme', saved);
+    } catch (e) {}
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      var isDark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = isDark ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+
+  // Reveal sections on scroll
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  // Active nav link and name in nav after header scrolls away
+  (function () {
+    var links = document.querySelectorAll('.nav-links a');
+    var navName = document.querySelector('.nav-name');
+    var header = document.querySelector('header');
+    var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+    function onScroll() {
+      navName.classList.toggle('show', header.getBoundingClientRect().bottom < 60);
+      var current = -1;
+      sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // Publication filters
+  (function () {
+    var btns = document.querySelectorAll('.pub-filter');
+    var pubs = document.querySelectorAll('.pub');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        var f = b.dataset.filter;
+        pubs.forEach(function (p) { p.hidden = !(f === 'all' || p.dataset.type === f); });
+      });
+    });
+  })();
+
+  // Copy DOI
+  (function () {
+    var toast = document.getElementById('toast');
+    document.querySelectorAll('.copy-doi').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var doi = b.dataset.doi;
+        var done = function () { toast.classList.add('show'); setTimeout(function () { toast.classList.remove('show'); }, 1400); };
+        if (navigator.clipboard) { navigator.clipboard.writeText(doi).then(done, done); } else { done(); }
+      });
+    });
+  })();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
